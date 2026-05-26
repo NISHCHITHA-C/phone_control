@@ -37,13 +37,18 @@ export default function FocusMode() {
     if (!intention.trim()) return
     setAnalyzing(true)
     let result
-    if (activeGoal) {
-      result = await analyzeIntention(intention, activeGoal, settings.claudeKey)
-    } else {
-      result = { aligned: true, reason: 'No active goal set — proceed mindfully.' }
+    try {
+      if (activeGoal) {
+        result = await analyzeIntention(intention, activeGoal, settings.claudeKey)
+      } else {
+        result = { aligned: true, reason: 'No active goal set — proceed mindfully.' }
+      }
+    } catch {
+      result = { aligned: true, reason: 'Could not analyze — proceed mindfully and stay focused.' }
+    } finally {
+      setAnalyzing(false)
     }
     setAnalysis(result)
-    setAnalyzing(false)
     setPhase('check')
   }
 

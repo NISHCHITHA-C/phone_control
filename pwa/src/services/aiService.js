@@ -1,3 +1,5 @@
+import { CATEGORIES } from './categories.js'
+
 export async function getSuggestions(goal, apiKey) {
   if (!apiKey) return getFallbackSuggestions(goal)
 
@@ -88,21 +90,19 @@ Is this content aligned with their goal? Reply with JSON only:
 
 function analyzeLocally(text, goal) {
   const lower = text.toLowerCase()
-  const { CATEGORIES, getCategory } = require('./categories.js')
-
   const blocked = goal.blockedCategories || []
   const targets = goal.targetCategories || []
 
   for (const catId of blocked) {
     const cat = CATEGORIES.find(c => c.id === catId)
     if (cat?.keywords.some(k => lower.includes(k))) {
-      return { aligned: false, reason: `This looks like ${cat.label} content, which is blocked for your ${goal.title} goal.` }
+      return { aligned: false, reason: `This looks like ${cat.label} content, which is blocked for your "${goal.title}" goal.` }
     }
   }
   for (const catId of targets) {
     const cat = CATEGORIES.find(c => c.id === catId)
     if (cat?.keywords.some(k => lower.includes(k))) {
-      return { aligned: true, reason: `This aligns with your ${goal.title} goal!` }
+      return { aligned: true, reason: `Great — this aligns with your "${goal.title}" goal!` }
     }
   }
   return { aligned: true, reason: 'Content seems neutral — proceed mindfully.' }
