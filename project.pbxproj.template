@@ -1,0 +1,71 @@
+/*
+ * Xcode Project Setup Guide
+ *
+ * IMPORTANT: This file is a setup guide, not a valid .pbxproj.
+ * Follow the steps below to create the Xcode project correctly.
+ *
+ * The source code is fully written and ready in the PhoneControl/ directory.
+ * You just need to wire it up in Xcode.
+ */
+
+STEP 1: Create new Xcode project
+  - Open Xcode → File → New → Project
+  - Choose: iOS → App
+  - Product Name: PhoneControl
+  - Bundle Identifier: com.yourname.phonecontrol
+  - Interface: SwiftUI
+  - Language: Swift
+  - Minimum Deployment: iOS 16.0
+
+STEP 2: Replace generated files with the ones in PhoneControl/
+  - Delete ContentView.swift and PhoneControlApp.swift (Xcode generated)
+  - Drag ALL files from PhoneControl/ folder into Xcode project navigator
+  - Ensure "Copy items if needed" is checked
+
+STEP 3: Add Network Extension target
+  - File → New → Target → Network Extension
+  - Product Name: ContentFilter
+  - Bundle ID: com.yourname.phonecontrol.ContentFilter
+  - Provider Type: Packet Tunnel
+  - Add FilterDataProvider.swift from NetworkFilterExtension/ to this target
+
+STEP 4: Add Device Activity Extension target
+  - File → New → Target → Device Activity Monitor Extension
+  - Product Name: UsageMonitor
+  - Bundle ID: com.yourname.phonecontrol.UsageMonitor
+  - Add DeviceActivityMonitor.swift from DeviceActivityExtension/ to this target
+
+STEP 5: Configure App Groups (CRITICAL)
+  - Select main app target → Signing & Capabilities
+  - + Capability → App Groups
+  - Add: group.com.yourname.phonecontrol
+  - Do same for ContentFilter and UsageMonitor targets
+
+STEP 6: Add Entitlements
+  - Add Family Controls capability (main target only)
+  - Add Network Extensions capability (main target + ContentFilter)
+  - Add Push Notifications (main target)
+
+STEP 7: Add Swift Package Dependencies
+  - File → Add Package Dependencies
+  - No external packages needed (all Apple frameworks)
+
+STEP 8: Add Frameworks to main target
+  - Build Phases → Link Binary With Libraries
+  - Add: FamilyControls.framework
+  - Add: DeviceActivity.framework
+  - Add: ManagedSettings.framework
+  - Add: NetworkExtension.framework
+
+STEP 9: Set deployment target to iOS 16.0 for all targets
+
+STEP 10: Add your API keys
+  - Open Settings tab in the app
+  - Enter Claude API key from: https://console.anthropic.com
+  - Enter YouTube Data API key from: https://console.developers.google.com
+
+IMPORTANT NOTES:
+  - Family Controls requires a physical device (not simulator)
+  - The app requires an Apple Developer account (paid, $99/year) for entitlements
+  - Replace "com.yourname" with your actual bundle ID prefix throughout
+  - The VPN profile requires user consent — iOS will show a permission dialog

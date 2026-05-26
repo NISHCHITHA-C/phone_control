@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Family Controls: Required for Screen Time integration -->
+	<key>com.apple.developer.family-controls</key>
+	<true/>
+
+	<!-- Network Extension: Required for VPN content filter -->
+	<key>com.apple.developer.networking.networkextension</key>
+	<array>
+		<string>packet-tunnel-provider</string>
+	</array>
+
+	<!-- App Groups: Required for data sharing between app and extensions -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.com.yourname.phonecontrol</string>
+	</array>
+
+	<!-- Push Notifications: For content block alerts -->
+	<key>aps-environment</key>
+	<string>development</string>
+</dict>
+</plist>
